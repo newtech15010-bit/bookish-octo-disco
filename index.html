@@ -1,26 +1,26 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>مسابقة النور الرمضانية</title>
+<title>مسابقة النور</title>
 <style>
-:root{--bg1:#0e332b;--bg2:#071915;--g1:#f9e29c;--g2:#d4af37;--g3:#997a15;--ok:#1e824c;--no:#c0392b}
+:root{--b1:#0e332b;--b2:#071915;--g1:#f9e29c;--g2:#d4af37;--g3:#997a15;--ok:#1e824c;--no:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
-body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle,var(--bg1),var(--bg2));color:#fdfbf7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
-.box{width:100%;max-width:520px;text-align:center}
-h1{font-size:2rem;color:var(--g1);margin-bottom:8px}
-.card{background:rgba(0,0,0,.55);border:2px solid var(--g2);padding:18px 14px;border-radius:18px;margin-bottom:10px}
+body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle,var(--b1),var(--b2));color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
+.box{width:100%;max-width:500px;text-align:center}
+h1{font-size:1.9rem;color:var(--g1);margin-bottom:8px}
+.card{background:rgba(0,0,0,.55);border:2px solid var(--g2);padding:18px 14px;border-radius:18px}
 .lbl{display:block;color:var(--g1);font-weight:bold;margin:10px 0 6px}
-.row{display:flex;justify-content:center;gap:8px}
+.row{display:flex;gap:8px}
 .sbtn{background:#134237;border:2px solid var(--g2);color:var(--g1);padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;flex:1}
-.sbtn.act{background:var(--g2);color:var(--bg2)}
-.mbtn{background:linear-gradient(145deg,var(--g2),var(--g3));color:var(--bg2);border:none;padding:13px 25px;font-size:1.1rem;font-weight:bold;border-radius:35px;cursor:pointer;margin-top:14px;width:100%;max-width:260px}
-.ubtn{background:transparent;border:1px solid var(--g2);color:var(--g1);padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:12px;font-size:.9rem}
+.sbtn.act{background:var(--g2);color:var(--b2)}
+.mbtn{background:linear-gradient(145deg,var(--g2),var(--g3));color:var(--b2);border:none;padding:13px 24px;font-size:1.1rem;font-weight:bold;border-radius:35px;cursor:pointer;margin-top:14px;width:100%;max-width:250px}
+.ubtn{background:0;border:1px solid var(--g2);color:var(--g1);padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:12px;font-size:.9rem}
 .pill{display:inline-block;background:rgba(212,175,55,.2);border:1px solid var(--g2);color:var(--g1);padding:4px 14px;border-radius:20px;font-weight:bold;margin-bottom:8px}
 .bar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid var(--g3);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}
-.sc{background:var(--g2);color:var(--bg2);padding:2px 10px;border-radius:12px;font-weight:bold}
-.turn{background:var(--g2);color:var(--bg2);font-weight:bold;padding:5px;border-radius:9px;margin-bottom:8px}
+.sc{background:var(--g2);color:var(--b2);padding:2px 10px;border-radius:12px;font-weight:bold}
+.turn{background:var(--g2);color:var(--b2);font-weight:bold;padding:5px;border-radius:9px;margin-bottom:8px}
 .life{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
 .lbtn{background:#134237;border:1.5px solid var(--g2);color:var(--g1);padding:5px 12px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:.85rem}
 .lbtn:disabled{opacity:.3;cursor:not-allowed}
@@ -31,7 +31,7 @@ h1{font-size:2rem;color:var(--g1);margin-bottom:8px}
 .opt.no{background:var(--no)!important;border-color:#e74c3c!important}
 .opt.hid{visibility:hidden}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:15px}
-textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid var(--g2);background:var(--bg2);color:#fff}
+textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid var(--g2);background:var(--b2);color:#fff}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 </div>
 
 <div id="game" style="display:none">
-<div class="pill" id="lv-t">المستوى 1</div>
+<div class="pill" id="lvt">المستوى 1</div>
 <div id="b2" class="bar" style="display:none"><span class="sc" id="s1">اللاعب 1: 0</span><span id="c2" style="color:var(--g1);font-weight:bold">1/4</span><span class="sc" id="s2">اللاعب 2: 0</span></div>
 <div id="b1" class="bar"><span id="c1" style="color:var(--g1);font-weight:bold">سؤال 1/3</span><span class="sc" id="s0">النقاط: 0</span></div>
 <div id="tb" class="turn" style="display:none">دور اللاعب الأول 👤</div>
@@ -61,7 +61,7 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <div id="res" class="card" style="display:none"><h2 style="color:var(--g1);margin-bottom:10px">النتيجة النهائية 🏆</h2><p id="fs" style="margin-bottom:12px;line-height:1.6"></p><button class="mbtn" onclick="location.reload()">الرئيسية 🏠</button></div>
 </div>
 
-<div id="mod" class="modal"><div class="card" style="width:100%;max-width:380px"><h3 style="color:var(--g1)">الدعم الفني والاقتراحات</h3><textarea id="sm" placeholder="اكتب رسالتك أو اقتراحك..."></textarea><button class="mbtn" style="margin-top:4px;padding:10px" onclick="ss()">إرسال</button><br><button class="ubtn" onclick="cs()">إغلاق</button></div></div>
+<div id="mod" class="modal"><div class="card" style="width:100%;max-width:360px"><h3 style="color:var(--g1)">الدعم الفني والاقتراحات</h3><textarea id="sm" placeholder="اكتب رسالتك..."></textarea><button class="mbtn" style="margin-top:4px;padding:10px" onclick="ss()">إرسال</button><br><button class="ubtn" onclick="cs()">إغلاق</button></div></div>
 
 <div id="db" style="display:none">
 من النبي الذي ابتلعه الحوت؟|يوسف|يونس|أيوب|موسى|b
@@ -71,11 +71,11 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 بين أي جبلين يكون السعي؟|أحد وثور|الصفا والمروة|عرفات ومنى|النور وحراء|b
 كم عدد أركان الإسلام؟|أربعة|خمسة|ستة|سبعة|b
 من النبي الذي أُلقي في النار؟|موسى|إبراهيم|إسماعيل|لوط|b
-ما هو الركن الأعظم في الحج؟|طواف الإفاضة|الوقوف بعرفة|رمي الجمرات|المبيت بمنى|b
+ما الركن الأعظم في الحج؟|طواف الإفاضة|الوقوف بعرفة|رمي الجمرات|المبيت بمنى|b
 كم عدد ركعات صلاة الفجر؟|ركعتان|ثلاث|أربع|خمس|a
 من النبي الذي تكلم في المهد؟|يحيى|عيسى|إسحاق|يوسف|b
-من أين يبدأ الحاج والمعتمر الإحرام؟|المشعر|الميقات|المسعى|الملتزم|b
-كم عدد فروض الوضوء الأساسية؟|ثلاثة|أربعة|خمسة|ستة|b
+من أين يبدأ الحاج الإحرام؟|المشعر|الميقات|المسعى|الملتزم|b
+كم عدد فروض الوضوء؟|ثلاثة|أربعة|خمسة|ستة|b
 من النبي الذي سُخرت له الريح؟|داود|سليمان|زكريا|شعيب|b
 في أي شهر هجري يكون الحج؟|رمضان|شوال|ذو القعدة|ذو الحجة|d
 كم عدد سور القرآن الكريم؟|110|112|114|116|c
@@ -94,9 +94,9 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 من النبي الملقب بأبي الأنبياء؟|آدم|نوح|إبراهيم|يعقوب|c
 كم مرة اعتمر النبي ﷺ؟|مرتين|ثلاث مرات|أربع مرات|خمس مرات|c
 ما حكم صلاة الوتر؟|فرض عين|سنة مؤكدة|فرض كفاية|مباحة|b
-من النبي الذي اشتهر بالصبر على البلاء؟|يونس|أيوب|زكريا|إدريس|b
+من النبي الذي اشتهر بالصبر؟|يونس|أيوب|زكريا|إدريس|b
 ماذا يسمى جمع الحج والعمرة بإحرام واحد؟|الإفراد|التمتع|القِران|التحلل|c
-من هو أول مؤذن في الإسلام؟|أبو بكر|بلال بن رباح|ابن أم مكتوم|عمر|b
+من أول مؤذن في الإسلام؟|أبو بكر|بلال بن رباح|ابن أم مكتوم|عمر|b
 من النبي الذي ألان الله له الحديد؟|سليمان|داود|إسماعيل|إسحاق|b
 في أي يوم يقف الحجاج بعرفة؟|8 ذي الحجة|9 ذي الحجة|10 ذي الحجة|11 ذي الحجة|b
 ما السورة التي لا تبدأ بالبسملة؟|التوبة|الأنفال|الرعد|محمد|a
@@ -107,21 +107,6 @@ var pl=1,ml=3,lv=1,qi=0,tr=1,sc1=0,sc2=0,lk=false,gl=new Array(),bak="";
 function sp(n){pl=n;document.getElementById("p1").className=n===1?"sbtn act":"sbtn";document.getElementById("p2").className=n===2?"sbtn act":"sbtn";}
 function sl(n){ml=n;document.getElementById("l3").className=n===3?"sbtn act":"sbtn";document.getElementById("l6").className=n===6?"sbtn act":"sbtn";document.getElementById("l9").className=n===9?"sbtn act":"sbtn";}
 function shf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a.at(i);a.splice(i,1,a.at(j));a.splice(j,1,t);}return a;}
-function go(){
-var raw=document.getElementById("db").innerText.trim().split("\n");bak=raw.pop();gl=new Array();
-var per=pl===1?3:4;
-for(var g=0;g<ml;g++){var m=shf(raw.slice(g*4,(g+1)*4));for(var x=0;x<per;x++)gl.push(m.at(x));}
-lv=1;qi=0;tr=1;sc1=0;sc2=0;
-document.getElementById("home").style.display="none";document.getElementById("game").style.display="block";
-document.getElementById("b1").style.display=pl===1?"flex":"none";document.getElementById("b2").style.display=pl===2?"flex":"none";document.getElementById("tb").style.display=pl===2?"block":"none";
-rnd();
-}
+function go(){var raw=document.getElementById("db").innerText.trim().split("\n");bak=raw.pop();gl=new Array();var per=pl===1?3:4;for(var g=0;g<ml;g++){var m=shf(raw.slice(g*4,(g+1)*4));for(var x=0;x<per;x++)gl.push(m.at(x));}lv=1;qi=0;tr=1;sc1=0;sc2=0;document.getElementById("home").style.display="none";document.getElementById("game").style.display="block";document.getElementById("b1").style.display=pl===1?"flex":"none";document.getElementById("b2").style.display=pl===2?"flex":"none";document.getElementById("tb").style.display=pl===2?"block":"none";rnd();}
 function gp(){return gl.at(((lv-1)*(pl===1?3:4))+qi).trim().split("|");}
-function rnd(){
-lk=false;document.getElementById("nb").style.display="none";document.getElementById("lv-t").innerText="المستوى "+lv+" من "+ml;
-if(pl===1){document.getElementById("c1").innerText="سؤال "+(qi+1)+"/3";document.getElementById("s0").innerText="النقاط: "+sc1;}
-else{tr=(qi%2===0)?1:2;document.getElementById("c2").innerText="سؤال "+(qi+1)+"/4";document.getElementById("s1").innerText="اللاعب 1: "+sc1;document.getElementById("s2").innerText="اللاعب 2: "+sc2;document.getElementById("tb").innerText=tr===1?"دور اللاعب الأول 👤":"دور اللاعب الثاني 👤";}
-var p=gp(),k="abcd",pr=new Array("أ - ","ب - ","ج - ","د - ");document.getElementById("qt").innerText=p.at(0);
-for(var i=0;i<4;i++){var b=document.getElementById("o"+k.charAt(i));b.className="opt";b.innerText=pr.at(i)+p.at(i+1);}
-}
-function ans(c){
+function rnd(){lk=false;document.getElementById("nb").style.display="none";document.getElementById("lvt").innerText="المستوى "+lv+" من "+ml;if(pl===1){document.getElementById("c1").innerText="سؤال "+(qi+1)+"/3";document.getElementById("s0").innerText="النقاط: "+sc1;}else{tr=(qi%2===0)?1:2;document.getElementById("c2").innerText="سؤال "+(qi+1)+"/4";document.getElementById("s1").innerText="اللاعب 1: "+sc1;document.getElementById("s2").innerText="اللاعب 2: "+sc2;document.getElementById("tb").innerText=tr===1?"دور اللاعب الأول 👤":"دور اللاعب الثاني 👤";}var p=gp(),k="abcd",pr=new Array("أ - ","ب - ","ج - ","د - ");document.getElementById("qt").innerText=p.at(0);for(var i=0;i<4;i++){var b=document.getElementById("o"+k.charAt(i));b.className="opt";b.innerText=pr.at(i)+p.at(i+1);}} 
