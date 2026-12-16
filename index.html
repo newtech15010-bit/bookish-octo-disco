@@ -41,7 +41,7 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 <button class="lifeline-btn" id="btn-skip" onclick="skipQuestion()">تغيير السؤال</button>
 </div>
 <div class="question-box" id="question-text">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
-<div class="options-grid" id="options-box">
+<div class="options-grid">
 <button class="option-btn" id="opt-a" onclick="selectAns('a')">أ - سورة الفاتحة</button>
 <button class="option-btn" id="opt-b" onclick="selectAns('b')">ب - سورة الإخلاص</button>
 <button class="option-btn" id="opt-c" onclick="selectAns('c')">ج - سورة الكوثر</button>
@@ -64,51 +64,59 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 </div>
 
 <div id="q-bank" style="display:none">
-<!-- مستوى 1 -->
 <div class="q-item" data-ans="b" data-a="سورة الفاتحة" data-b="سورة الإخلاص" data-c="سورة الكوثر" data-d="سورة الملك">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
 <div class="q-item" data-ans="c" data-a="110 سورة" data-b="112 سورة" data-c="114 سورة" data-d="116 سورة">كم عدد سور القرآن الكريم؟</div>
 <div class="q-item" data-ans="c" data-a="المحرم" data-b="رجب" data-c="شعبان" data-d="شوال">في أي شهر هجري فُرض صيام رمضان؟</div>
-<!-- مستوى 2 -->
+
 <div class="q-item" data-ans="b" data-a="يوسف عليه السلام" data-b="يونس عليه السلام" data-c="أيوب عليه السلام" data-d="موسى عليه السلام">من هو النبي الذي ابتلعه الحوت؟</div>
 <div class="q-item" data-ans="c" data-a="المسجد النبوي" data-b="المسجد الأقصى" data-c="مسجد قباء" data-d="المسجد الحرام">ما هو أول مسجد بُني في الإسلام؟</div>
 <div class="q-item" data-ans="a" data-a="سورة الكوثر" data-b="سورة العصر" data-c="سورة النصر" data-d="سورة الإخلاص">ما هي أقصر سورة في القرآن الكريم؟</div>
-<!-- مستوى 3 -->
+
 <div class="q-item" data-ans="b" data-a="سبعة أبواب" data-b="ثمانية أبواب" data-c="تسعة أبواب" data-d="عشرة أبواب">كم عدد أبواب الجنة؟</div>
 <div class="q-item" data-ans="c" data-a="غزوة أحد" data-b="غزوة الخندق" data-c="غزوة بدر الكبرى" data-d="غزوة تبوك">ما اسم الغزوة التي انتصر فيها المسلمون في رمضان؟</div>
 <div class="q-item" data-ans="d" data-a="إسرافيل" data-b="ميكائيل" data-c="مالك" data-d="جبريل عليه السلام">من هو الملك الموكل بالوحي؟</div>
-<!-- مستوى 4 -->
+
 <div class="q-item" data-ans="a" data-a="أبو عبيدة بن الجراح" data-b="عمر بن الخطاب" data-c="خالد بن الوليد" data-d="عثمان بن عفان">من هو الصحابي الملقب بأمين هذه الأمة؟</div>
 <div class="q-item" data-ans="b" data-a="آية الكرسي" data-b="آية الدين" data-c="آية النور" data-d="آية المواريث">ما هي أطول آية في القرآن الكريم؟</div>
 <div class="q-item" data-ans="a" data-a="سورة التوبة" data-b="سورة الأنفال" data-c="سورة الرعد" data-d="سورة محمد">ما هي السورة التي لا تبدأ بالبسملة؟</div>
-<!-- مستوى 5 -->
+
 <div class="q-item" data-ans="b" data-a="أبو بكر الصديق" data-b="زيد بن حارثة" data-c="بلال بن رباح" data-d="علي بن أبي طالب">من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟</div>
 <div class="q-item" data-ans="c" data-a="10 سنوات" data-b="13 سنة" data-c="23 سنة" data-d="25 سنة">كم سنة استغرق نزول القرآن الكريم كاملاً؟</div>
 <div class="q-item" data-ans="a" data-a="سورة يس" data-b="سورة الرحمن" data-c="سورة الملك" data-d="سورة الواقعة">ما هي السورة التي تُلقب بقلب القرآن؟</div>
-<!-- مستوى 6 -->
+
 <div class="q-item" data-ans="d" data-a="سورة الكهف" data-b="سورة يس" data-c="سورة الرحمن" data-d="سورة النمل">ما هي السورة التي وردت فيها البسملة مرتين؟</div>
 <div class="q-item" data-ans="c" data-a="عام 5 هـ" data-b="عام 7 هـ" data-c="عام 8 هـ" data-d="عام 10 هـ">في أي عام هجري وقع فتح مكة في شهر رمضان؟</div>
 <div class="q-item" data-ans="b" data-a="جعفر بن أبي طالب" data-b="مصعب بن عمير" data-c="معاذ بن جبل" data-d="سعد بن معاذ">من هو أول سفير في الإسلام أرسله النبي ﷺ إلى المدينة؟</div>
-<!-- مستوى 7 -->
+
 <div class="q-item" data-ans="b" data-a="سورة الفلق" data-b="سورة المجادلة" data-c="سورة الحشر" data-d="سورة الصف">ما هي السورة التي ذُكر فيها لفظ الجلالة في كل آية؟</div>
 <div class="q-item" data-ans="a" data-a="حذيفة بن اليمان" data-b="سلمان الفارسي" data-c="أبو ذر الغفاري" data-d="عمار بن ياسر">من هو الصحابي الملقب بصاحب سر رسول الله ﷺ؟</div>
 <div class="q-item" data-ans="c" data-a="الزبير بن العوام" data-b="طلحة بن عبيد الله" data-c="سعد بن أبي وقاص" data-d="سعيد بن زيد">من هو أول من رمى بسهم في سبيل الله؟</div>
-<!-- مستوى 8 -->
+
 <div class="q-item" data-ans="b" data-a="نوح عليه السلام" data-b="إدريس عليه السلام" data-c="إبراهيم عليه السلام" data-d="داود عليه السلام">من هو أول نبي خطّ بالقلم وخاط الثياب؟</div>
 <div class="q-item" data-ans="d" data-a="سورة البقرة" data-b="سورة آل عمران" data-c="سورة النساء" data-d="سورة المائدة">ما هي السورة التي ذُكر فيها الوضوء والتيمم بالتفصيل؟</div>
 <div class="q-item" data-ans="a" data-a="ذو النورين" data-b="الفاروق" data-c="الصديق" data-d="أسد الله">بماذا لُقّب الخليفة عثمان بن عفان رضي الله عنه؟</div>
-<!-- مستوى 9 -->
+
 <div class="q-item" data-ans="c" data-a="الربيع الأول" data-b="رجب" data-c="رمضان" data-d="ذو الحجة">في أي شهر وقعت معركة عين جالوت التاريخية؟</div>
 <div class="q-item" data-ans="b" data-a="سورة الحج" data-b="سورة الفجر" data-c="سورة البلد" data-d="سورة الغاشية">ما هي السورة التي ختمت بقوله تعالى: (وادخلي جنتي)؟</div>
 <div class="q-item" data-ans="a" data-a="أبو الدحداح" data-b="أبو أيوب الأنصاري" data-c="أبو طلحة" data-d="ثابت بن قيس">من الصحابي الذي تصدق ببستانه كاملاً بعد نزول آية القرض الحسن؟</div>
-<!-- مستوى 10 -->
+
 <div class="q-item" data-ans="d" data-a="غزوة مؤتة" data-b="غزوة حنين" data-c="غزوة تبوك" data-d="غزوة ذات الرقاع">في أي غزوة صُلّيت صلاة الخوف لأول مرة؟</div>
 <div class="q-item" data-ans="b" data-a="سورة الأنعام" data-b="سورة الأعراف" data-c="سورة يونس" data-d="سورة هود">ما هي أول سورة في القرآن بها سجدة تلاوة؟</div>
 <div class="q-item" data-ans="c" data-a="عكرمة بن أبي جهل" data-b="عمرو بن العاص" data-c="سالم مولى أبي حذيفة" data-d="أبي بن كعب">من هو الصحابي الذي كان يؤم المهاجرين بقباء قبل قدوم النبي ﷺ؟</div>
-<!-- احتياطي للتغيير (رقم 30) -->
+
 <div class="q-item" data-ans="a" data-a="سورة الرحمن" data-b="سورة الواقعة" data-c="سورة الملك" data-d="سورة النبأ">ما هي السورة التي تسمى عروس القرآن؟</div>
 </div>
 
 <script>
 var lvl=1,qInLvl=0,score=0,locked=false,items=document.getElementsByClassName("q-item");
 function getIdx(){return((lvl-1)*3)+qInLvl;}
+function resetBtns(){
+var k="abcd";
+for(var i=0;i<4;i++){
+var b=document.getElementById("opt-"+k.charAt(i));
+b.className="option-btn";
+}
+}
 function renderQ(){
+locked=false;
+document.getElementById("next-btn").style.display="none";
