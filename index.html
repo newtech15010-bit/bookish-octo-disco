@@ -48,8 +48,13 @@ body { font-family: 'Cairo', sans-serif; background: radial-gradient(circle at c
             <button class="lifeline-btn" id="btn-skip" onclick="skipQuestion()">تغيير السؤال</button>
         </div>
 
-        <div class="question-box" id="question-text"></div>
-        <div class="options-grid" id="options-box"></div>
+        <div class="question-box" id="question-text">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
+        <div class="options-grid" id="options-box">
+            <button class="option-btn" id="opt-a" onclick="selectAns('a')">أ - سورة الفاتحة</button>
+            <button class="option-btn" id="opt-b" onclick="selectAns('b')">ب - سورة الإخلاص</button>
+            <button class="option-btn" id="opt-c" onclick="selectAns('c')">ج - سورة الكوثر</button>
+            <button class="option-btn" id="opt-d" onclick="selectAns('d')">د - سورة الملك</button>
+        </div>
     </div>
 
     <div id="result-area" style="display:none; background: rgba(0,0,0,0.6); border: 2px solid var(--gold-main); padding: 30px; border-radius: 20px;">
@@ -59,43 +64,45 @@ body { font-family: 'Cairo', sans-serif; background: radial-gradient(circle at c
     </div>
 </div>
 
-<script>
-const questions = [
-    { q: "ما هي السورة التي تعدل ثلث القرآن الكريم؟", a: "سورة الفاتحة", b: "سورة الإخلاص", c: "سورة الكوثر", d: "سورة الملك", ans: "b" },
-    { q: "كم عدد سور القرآن الكريم؟", a: "110 سورة", b: "112 سورة", c: "114 سورة", d: "116 سورة", ans: "c" },
-    { q: "من هو الصحابي الذي لُقّب بأمين هذه الأمة؟", a: "أبو عبيدة بن الجراح", b: "عمر بن الخطاب", c: "خالد بن الوليد", d: "عثمان بن عفان", ans: "a" },
-    { q: "في أي شهر هجري فُرض صيام رمضان؟", a: "المحرم", b: "رجب", c: "شعبان", d: "شوال", ans: "c" },
-    { q: "ما هي أطول آية في القرآن الكريم؟", a: "آية الكرسي", b: "آية الدين", c: "آية النور", d: "آية المواريث", ans: "b" },
-    { q: "من هو النبي الذي ابتلعه الحوت؟", a: "يوسف عليه السلام", b: "يونس عليه السلام", c: "أيوب عليه السلام", d: "موسى عليه السلام", ans: "b" },
-    { q: "ما هي السورة التي لا تبدأ بالبسملة؟", a: "سورة التوبة", b: "سورة الأنفال", c: "سورة الرعد", d: "سورة محمد", ans: "a" },
-    { q: "كم عدد أبواب الجنة؟", a: "سبعة أبواب", b: "ثمانية أبواب", c: "تسعة أبواب", d: "عشرة أبواب", ans: "b" },
-    { q: "ما هو أول مسجد بُني في الإسلام؟", a: "المسجد النبوي", b: "المسجد الأقصى", c: "مسجد قباء", d: "المسجد الحرام", ans: "c" },
-    { q: "من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟", a: "أبو بكر الصديق", b: "زيد بن حارثة", c: "بلال بن رباح", d: "علي بن أبي طالب", ans: "b" },
-    { q: "ما اسم الغزوة التي انتصر فيها المسلمون في شهر رمضان؟", a: "غزوة أحد", b: "غزوة الخندق", c: "غزوة بدر الكبرى", d: "غزوة تبوك", ans: "c" }
-];
+<!-- بنك الأسئلة المخفي (خالي تماماً من أي أقواس برمجية قد تتلف) -->
+<div id="q-bank" style="display:none;">
+    <div class="q-item" data-ans="b" data-a="سورة الفاتحة" data-b="سورة الإخلاص" data-c="سورة الكوثر" data-d="سورة الملك">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
+    <div class="q-item" data-ans="c" data-a="110 سورة" data-b="112 سورة" data-c="114 سورة" data-d="116 سورة">كم عدد سور القرآن الكريم؟</div>
+    <div class="q-item" data-ans="a" data-a="أبو عبيدة بن الجراح" data-b="عمر بن الخطاب" data-c="خالد بن الوليد" data-d="عثمان بن عفان">من هو الصحابي الذي لُقّب بأمين هذه الأمة؟</div>
+    <div class="q-item" data-ans="c" data-a="المحرم" data-b="رجب" data-c="شعبان" data-d="شوال">في أي شهر هجري فُرض صيام رمضان؟</div>
+    <div class="q-item" data-ans="b" data-a="آية الكرسي" data-b="آية الدين" data-c="آية النور" data-d="آية المواريث">ما هي أطول آية في القرآن الكريم؟</div>
+    <div class="q-item" data-ans="b" data-a="يوسف عليه السلام" data-b="يونس عليه السلام" data-c="أيوب عليه السلام" data-d="موسى عليه السلام">من هو النبي الذي ابتلعه الحوت؟</div>
+    <div class="q-item" data-ans="a" data-a="سورة التوبة" data-b="سورة الأنفال" data-c="سورة الرعد" data-d="سورة محمد">ما هي السورة التي لا تبدأ بالبسملة؟</div>
+    <div class="q-item" data-ans="b" data-a="سبعة أبواب" data-b="ثمانية أبواب" data-c="تسعة أبواب" data-d="عشرة أبواب">كم عدد أبواب الجنة؟</div>
+    <div class="q-item" data-ans="c" data-a="المسجد النبوي" data-b="المسجد الأقصى" data-c="مسجد قباء" data-d="المسجد الحرام">ما هو أول مسجد بُني في الإسلام؟</div>
+    <div class="q-item" data-ans="b" data-a="أبو بكر الصديق" data-b="زيد بن حارثة" data-c="بلال بن رباح" data-d="علي بن أبي طالب">من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟</div>
+    <div class="q-item" data-ans="c" data-a="غزوة أحد" data-b="غزوة الخندق" data-c="غزوة بدر الكبرى" data-d="غزوة تبوك">ما اسم الغزوة التي انتصر فيها المسلمون في شهر رمضان؟</div>
+</div>
 
-let currentIdx = 0;
-let score = 0;
-let locked = false;
+<script>
+var currentIdx = 0;
+var score = 0;
+var locked = false;
+var items = document.getElementsByClassName("q-item");
 
 function renderQuestion() {
     locked = false;
-    const item = questions[currentIdx];
+    var item = items.item(currentIdx);
     document.getElementById("q-counter").innerText = "السؤال " + (currentIdx + 1) + " من 10";
-    document.getElementById("question-text").innerText = item.q;
+    document.getElementById("question-text").innerText = item.innerText;
     
-    const box = document.getElementById("options-box");
+    var box = document.getElementById("options-box");
     box.innerHTML = 
-        '<button class="option-btn" id="opt-a" onclick="selectAns(\'a\')">أ - ' + item.a + '</button>' +
-        '<button class="option-btn" id="opt-b" onclick="selectAns(\'b\')">ب - ' + item.b + '</button>' +
-        '<button class="option-btn" id="opt-c" onclick="selectAns(\'c\')">ج - ' + item.c + '</button>' +
-        '<button class="option-btn" id="opt-d" onclick="selectAns(\'d\')">د - ' + item.d + '</button>';
+        '<button class="option-btn" id="opt-a" onclick="selectAns(\'a\')">أ - ' + item.getAttribute("data-a") + '</button>' +
+        '<button class="option-btn" id="opt-b" onclick="selectAns(\'b\')">ب - ' + item.getAttribute("data-b") + '</button>' +
+        '<button class="option-btn" id="opt-c" onclick="selectAns(\'c\')">ج - ' + item.getAttribute("data-c") + '</button>' +
+        '<button class="option-btn" id="opt-d" onclick="selectAns(\'d\')">د - ' + item.getAttribute("data-d") + '</button>';
 }
 
 function selectAns(choice) {
     if (locked) return;
     locked = true;
-    const correct = questions[currentIdx].ans;
+    var correct = items.item(currentIdx).getAttribute("data-ans");
     
     if (choice === correct) {
         document.getElementById("opt-" + choice).classList.add("correct");
@@ -121,12 +128,13 @@ function selectAns(choice) {
 function use5050() {
     if (locked) return;
     document.getElementById("btn-5050").disabled = true;
-    const correct = questions[currentIdx].ans;
-    const keys = ["a", "b", "c", "d"];
-    let removed = 0;
-    for (let i = 0; i < 4; i++) {
-        if (keys[i] !== correct && removed < 2) {
-            document.getElementById("opt-" + keys[i]).classList.add("hidden-opt");
+    var correct = items.item(currentIdx).getAttribute("data-ans");
+    var keys = "abcd";
+    var removed = 0;
+    for (var i = 0; i < 4; i++) {
+        var letter = keys.charAt(i);
+        if (letter !== correct && removed < 2) {
+            document.getElementById("opt-" + letter).classList.add("hidden-opt");
             removed++;
         }
     }
@@ -135,22 +143,9 @@ function use5050() {
 function skipQuestion() {
     if (locked) return;
     document.getElementById("btn-skip").disabled = true;
-    questions[currentIdx] = questions[10];
-    renderQuestion();
-}
-
-function restartQuiz() {
-    currentIdx = 0;
-    score = 0;
-    document.getElementById("score-box").innerText = "النقاط: 0";
-    document.getElementById("btn-5050").disabled = false;
-    document.getElementById("btn-skip").disabled = false;
-    document.getElementById("result-area").style.display = "none";
-    document.getElementById("quiz-area").style.display = "block";
-    renderQuestion();
-}
-
-renderQuestion();
-</script>
-</body>
-</html>
+    var backupItem = items.item(10);
+    var currentItem = items.item(currentIdx);
+    currentItem.innerText = backupItem.innerText;
+    currentItem.setAttribute("data-ans", backupItem.getAttribute("data-ans"));
+    currentItem.setAttribute("data-a", backupItem.getAttribute("data-a"));
+    currentItem.setAttribute("data-b", backupItem.getAttribute("data-b"));
