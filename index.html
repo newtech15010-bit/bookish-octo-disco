@@ -25,85 +25,6 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 .btn-next{background:linear-gradient(145deg,var(--gold-main),var(--gold-dark));color:var(--bg-dark);border:none;padding:14px 30px;font-size:1.15rem;font-weight:bold;border-radius:50px;cursor:pointer;margin-top:18px;width:100%;max-width:280px}
 .card-box{background:rgba(0,0,0,0.6);border:2px solid var(--gold-main);padding:30px 20px;border-radius:20px}
 </style>
-<script>
-var lvl=1,qInLvl=0,score=0,locked=false;
-function getItems(){return document.getElementsByClassName("q-item");}
-function getIdx(){return((lvl-1)*3)+qInLvl;}
-function resetBtns(){
-var k="abcd";
-for(var i=0;i<4;i++){document.getElementById("opt-"+k.charAt(i)).className="option-btn";}
-}
-function renderQ(){
-locked=false;
-document.getElementById("next-btn").style.display="none";
-document.getElementById("level-badge").innerText="المستوى "+lvl+" من 10";
-document.getElementById("q-counter").innerText="السؤال "+(qInLvl+1)+" من 3";
-var it=getItems().item(getIdx());
-document.getElementById("question-text").innerText=it.innerText;
-resetBtns();
-document.getElementById("opt-a").innerText="أ - "+it.getAttribute("data-a");
-document.getElementById("opt-b").innerText="ب - "+it.getAttribute("data-b");
-document.getElementById("opt-c").innerText="ج - "+it.getAttribute("data-c");
-document.getElementById("opt-d").innerText="د - "+it.getAttribute("data-d");
-}
-function selectAns(c){
-if(locked)return;
-locked=true;
-var cor=getItems().item(getIdx()).getAttribute("data-ans");
-if(c===cor){
-document.getElementById("opt-"+c).classList.add("correct");
-score+=(lvl*10);
-document.getElementById("score-box").innerText="النقاط: "+score;
-}else{
-document.getElementById("opt-"+c).classList.add("wrong");
-document.getElementById("opt-"+cor).classList.add("correct");
-}
-var nb=document.getElementById("next-btn");
-nb.innerText=(qInLvl===2)?(lvl===10?"إنهاء المسابقة 🏆":"إنهاء المستوى ⬅️"):"السؤال التالي ⬅️";
-nb.style.display="inline-block";
-}
-function goNext(){
-qInLvl++;
-if(qInLvl<3){renderQ();}
-else{
-document.getElementById("quiz-area").style.display="none";
-if(lvl<10){
-document.getElementById("level-up-title").innerText="أحسنت! أتممت المستوى "+lvl+" 🌟";
-document.getElementById("level-up-msg").innerText="نقاطك الحالية: "+score+"\nاستعد للمستوى "+(lvl+1)+" بأسئلة أصعب!";
-document.getElementById("level-up-area").style.display="block";
-}else{
-document.getElementById("result-area").style.display="block";
-document.getElementById("final-score").innerText="مجموع نقاطك النهائي: "+score+" من أصل 1650 نقطة!";
-}
-}
-}
-function startNextLevel(){
-lvl++;qInLvl=0;
-document.getElementById("btn-5050").disabled=false;
-document.getElementById("btn-skip").disabled=false;
-document.getElementById("level-up-area").style.display="none";
-document.getElementById("quiz-area").style.display="block";
-renderQ();
-}
-function use5050(){
-if(locked)return;
-document.getElementById("btn-5050").disabled=true;
-var cor=getItems().item(getIdx()).getAttribute("data-ans"),k="abcd",rem=0;
-for(var i=0;i<4;i++){
-var l=k.charAt(i);
-if(l!==cor&&rem<2){document.getElementById("opt-"+l).classList.add("hidden-opt");rem++;}
-}
-}
-function skipQuestion(){
-if(locked)return;
-document.getElementById("btn-skip").disabled=true;
-var itms=getItems(),b=itms.item(30),c=itms.item(getIdx());
-c.innerText=b.innerText;c.setAttribute("data-ans",b.getAttribute("data-ans"));
-c.setAttribute("data-a",b.getAttribute("data-a"));c.setAttribute("data-b",b.getAttribute("data-b"));
-c.setAttribute("data-c",b.getAttribute("data-c"));c.setAttribute("data-d",b.getAttribute("data-d"));
-renderQ();
-}
-</script>
 </head>
 <body>
 <div class="container">
@@ -142,18 +63,105 @@ renderQ();
 </div>
 </div>
 
-<div id="q-bank" style="display:none">
-<div class="q-item" data-ans="b" data-a="سورة الفاتحة" data-b="سورة الإخلاص" data-c="سورة الكوثر" data-d="سورة الملك">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
-<div class="q-item" data-ans="c" data-a="110 سورة" data-b="112 سورة" data-c="114 سورة" data-d="116 سورة">كم عدد سور القرآن الكريم؟</div>
-<div class="q-item" data-ans="c" data-a="المحرم" data-b="رجب" data-c="شعبان" data-d="شوال">في أي شهر هجري فُرض صيام رمضان؟</div>
-<div class="q-item" data-ans="b" data-a="يوسف عليه السلام" data-b="يونس عليه السلام" data-c="أيوب عليه السلام" data-d="موسى عليه السلام">من هو النبي الذي ابتلعه الحوت؟</div>
-<div class="q-item" data-ans="c" data-a="المسجد النبوي" data-b="المسجد الأقصى" data-c="مسجد قباء" data-d="المسجد الحرام">ما هو أول مسجد بُني في الإسلام؟</div>
-<div class="q-item" data-ans="a" data-a="سورة الكوثر" data-b="سورة العصر" data-c="سورة النصر" data-d="سورة الإخلاص">ما هي أقصر سورة في القرآن الكريم؟</div>
-<div class="q-item" data-ans="b" data-a="سبعة أبواب" data-b="ثمانية أبواب" data-c="تسعة أبواب" data-d="عشرة أبواب">كم عدد أبواب الجنة؟</div>
-<div class="q-item" data-ans="c" data-a="غزوة أحد" data-b="غزوة الخندق" data-c="غزوة بدر الكبرى" data-d="غزوة تبوك">ما اسم الغزوة التي انتصر فيها المسلمون في رمضان؟</div>
-<div class="q-item" data-ans="d" data-a="إسرافيل" data-b="ميكائيل" data-c="مالك" data-d="جبريل عليه السلام">من هو الملك الموكل بالوحي؟</div>
-<div class="q-item" data-ans="a" data-a="أبو عبيدة بن الجراح" data-b="عمر بن الخطاب" data-c="خالد بن الوليد" data-d="عثمان بن عفان">من هو الصحابي الملقب بأمين هذه الأمة؟</div>
-<div class="q-item" data-ans="b" data-a="آية الكرسي" data-b="آية الدين" data-c="آية النور" data-d="آية المواريث">ما هي أطول آية في القرآن الكريم؟</div>
-<div class="q-item" data-ans="a" data-a="سورة التوبة" data-b="سورة الأنفال" data-c="سورة الرعد" data-d="سورة محمد">ما هي السورة التي لا تبدأ بالبسملة؟</div>
-<div class="q-item" data-ans="b" data-a="أبو بكر الصديق" data-b="زيد بن حارثة" data-c="بلال بن رباح" data-d="علي بن أبي طالب">من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟</div>
-<div class="q-item" data-ans="c" data-a="10 سنوات" data-b="13 سنة" data-c="23 سنة" data-d="25 سنة">كم سنة استغرق نزول القرآن الكريم كاملاً؟</div> 
+<div id="raw-data" style="display:none">
+ما هي السورة التي تعدل ثلث القرآن الكريم؟|سورة الفاتحة|سورة الإخلاص|سورة الكوثر|سورة الملك|b
+كم عدد سور القرآن الكريم؟|110 سورة|112 سورة|114 سورة|116 سورة|c
+في أي شهر هجري فُرض صيام رمضان؟|المحرم|رجب|شعبان|شوال|c
+من هو النبي الذي ابتلعه الحوت؟|يوسف عليه السلام|يونس عليه السلام|أيوب عليه السلام|موسى عليه السلام|b
+ما هو أول مسجد بُني في الإسلام؟|المسجد النبوي|المسجد الأقصى|مسجد قباء|المسجد الحرام|c
+ما هي أقصر سورة في القرآن الكريم؟|سورة الكوثر|سورة العصر|سورة النصر|سورة الإخلاص|a
+كم عدد أبواب الجنة؟|سبعة أبواب|ثمانية أبواب|تسعة أبواب|عشرة أبواب|b
+ما اسم الغزوة التي انتصر فيها المسلمون في رمضان؟|غزوة أحد|غزوة الخندق|غزوة بدر الكبرى|غزوة تبوك|c
+من هو الملك الموكل بالوحي؟|إسرافيل|ميكائيل|مالك|جبريل عليه السلام|d
+من هو الصحابي الملقب بأمين هذه الأمة؟|أبو عبيدة بن الجراح|عمر بن الخطاب|خالد بن الوليد|عثمان بن عفان|a
+ما هي أطول آية في القرآن الكريم؟|آية الكرسي|آية الدين|آية النور|آية المواريث|b
+ما هي السورة التي لا تبدأ بالبسملة؟|سورة التوبة|سورة الأنفال|سورة الرعد|سورة محمد|a
+من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟|أبو بكر الصديق|زيد بن حارثة|بلال بن رباح|علي بن أبي طالب|b
+كم سنة استغرق نزول القرآن الكريم كاملاً؟|10 سنوات|13 سنة|23 سنة|25 سنة|c
+ما هي السورة التي تُلقب بقلب القرآن؟|سورة يس|سورة الرحمن|سورة الملك|سورة الواقعة|a
+ما هي السورة التي وردت فيها البسملة مرتين؟|سورة الكهف|سورة يس|سورة الرحمن|سورة النمل|d
+في أي عام هجري وقع فتح مكة في شهر رمضان؟|عام 5 هـ|عام 7 هـ|عام 8 هـ|عام 10 هـ|c
+من هو أول سفير في الإسلام أرسله النبي ﷺ إلى المدينة؟|جعفر بن أبي طالب|مصعب بن عمير|معاذ بن جبل|سعد بن معاذ|b
+ما هي السورة التي ذُكر فيها لفظ الجلالة في كل آية؟|سورة الفلق|سورة المجادلة|سورة الحشر|سورة الصف|b
+من هو الصحابي الملقب بصاحب سر رسول الله ﷺ؟|حذيفة بن اليمان|سلمان الفارسي|أبو ذر الغفاري|عمار بن ياسر|a
+من هو أول من رمى بسهم في سبيل الله؟|الزبير بن العوام|طلحة بن عبيد الله|سعد بن أبي وقاص|سعيد بن زيد|c
+من هو أول نبي خطّ بالقلم وخاط الثياب؟|نوح عليه السلام|إدريس عليه السلام|إبراهيم عليه السلام|داود عليه السلام|b
+ما هي السورة التي ذُكر فيها الوضوء والتيمم بالتفصيل؟|سورة البقرة|سورة آل عمران|سورة النساء|سورة المائدة|d
+بماذا لُقّب الخليفة عثمان بن عفان رضي الله عنه؟|ذو النورين|الفاروق|الصديق|أسد الله|a
+في أي شهر وقعت معركة عين جالوت التاريخية؟|الربيع الأول|رجب|رمضان|ذو الحجة|c
+ما هي السورة التي ختمت بقوله تعالى: (وادخلي جنتي)؟|سورة الحج|سورة الفجر|سورة البلد|سورة الغاشية|b
+من الصحابي الذي تصدق ببستانه كاملاً بعد نزول آية القرض الحسن؟|أبو الدحداح|أبو أيوب الأنصاري|أبو طلحة|ثابت بن قيس|a
+في أي غزوة صُلّيت صلاة الخوف لأول مرة؟|غزوة مؤتة|غزوة حنين|غزوة تبوك|غزوة ذات الرقاع|d
+ما هي أول سورة في القرآن بها سجدة تلاوة؟|سورة الأنعام|سورة الأعراف|سورة يونس|سورة هود|b
+من هو الصحابي الذي كان يؤم المهاجرين بقباء قبل قدوم النبي ﷺ؟|عكرمة بن أبي جهل|عمرو بن العاص|سالم مولى أبي حذيفة|أبي بن كعب|c
+ما هي السورة التي تسمى عروس القرآن؟|سورة الرحمن|سورة الواقعة|سورة الملك|سورة النبأ|a
+</div>
+
+<script>
+var lines = document.getElementById("raw-data").innerText.trim().split("\n");
+var lvl = 1, qInLvl = 0, score = 0, locked = false;
+
+function getParts(idx) {
+    return lines.at(idx).trim().split("|");
+}
+
+function getIdx() {
+    return ((lvl - 1) * 3) + qInLvl;
+}
+
+function renderQ() {
+    locked = false;
+    document.getElementById("next-btn").style.display = "none";
+    document.getElementById("level-badge").innerText = "المستوى " + lvl + " من 10";
+    document.getElementById("q-counter").innerText = "السؤال " + (qInLvl + 1) + " من 3";
+    var p = getParts(getIdx());
+    document.getElementById("question-text").innerText = p.at(0);
+    var k = "abcd";
+    for (var i = 0; i < 4; i++) {
+        var b = document.getElementById("opt-" + k.charAt(i));
+        b.className = "option-btn";
+        var prefix = (i === 0 ? "أ - " : (i === 1 ? "ب - " : (i === 2 ? "ج - " : "د - ")));
+        b.innerText = prefix + p.at(i + 1);
+    }
+}
+
+function selectAns(c) {
+    if (locked) return;
+    locked = true;
+    var cor = getParts(getIdx()).at(5).trim();
+    if (c === cor) {
+        document.getElementById("opt-" + c).classList.add("correct");
+        score += (lvl * 10);
+        document.getElementById("score-box").innerText = "النقاط: " + score;
+    } else {
+        document.getElementById("opt-" + c).classList.add("wrong");
+        document.getElementById("opt-" + cor).classList.add("correct");
+    }
+    var nb = document.getElementById("next-btn");
+    nb.innerText = (qInLvl === 2) ? (lvl === 10 ? "إنهاء المسابقة 🏆" : "إنهاء المستوى ⬅️") : "السؤال التالي ⬅️";
+    nb.style.display = "inline-block";
+}
+
+function goNext() {
+    qInLvl++;
+    if (qInLvl < 3) {
+        renderQ();
+    } else {
+        document.getElementById("quiz-area").style.display = "none";
+        if (lvl < 10) {
+            document.getElementById("level-up-title").innerText = "أحسنت! أتممت المستوى " + lvl + " 🌟";
+            document.getElementById("level-up-msg").innerText = "نقاطك الحالية: " + score + "\nاستعد للمستوى " + (lvl + 1) + " بأسئلة أصعب!";
+            document.getElementById("level-up-area").style.display = "block";
+        } else {
+            document.getElementById("result-area").style.display = "block";
+            document.getElementById("final-score").innerText = "مجموع نقاطك النهائي: " + score + " من أصل 1650 نقطة!";
+        }
+    }
+}
+
+function startNextLevel() {
+    lvl++;
+    qInLvl = 0;
+    document.getElementById("btn-5050").disabled = false;
+    document.getElementById("btn-skip").disabled = false;
+    document.getElementById("level-up-area").style.display = "none"; 
