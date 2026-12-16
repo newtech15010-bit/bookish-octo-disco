@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>مسابقة النور - 10 مستويات</title>
+<title>مسابقة النور - أسئلة متجددة</title>
 <style>
 :root{--bg-dark:#071915;--bg-emerald:#0e332b;--gold-light:#f9e29c;--gold-main:#d4af37;--gold-dark:#997a15;--text-light:#fdfbf7;--correct:#1e824c;--wrong:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
@@ -40,12 +40,12 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 <button class="lifeline-btn" id="btn-5050" onclick="use5050()">حذف إجابتين</button>
 <button class="lifeline-btn" id="btn-skip" onclick="skipQuestion()">تغيير السؤال</button>
 </div>
-<div class="question-box" id="question-text">ما هي السورة التي تعدل ثلث القرآن الكريم؟</div>
+<div class="question-box" id="question-text">جاري تجهيز الأسئلة...</div>
 <div class="options-grid">
-<button class="option-btn" id="opt-a" onclick="selectAns('a')">أ - سورة الفاتحة</button>
-<button class="option-btn" id="opt-b" onclick="selectAns('b')">ب - سورة الإخلاص</button>
-<button class="option-btn" id="opt-c" onclick="selectAns('c')">ج - سورة الكوثر</button>
-<button class="option-btn" id="opt-d" onclick="selectAns('d')">د - سورة الملك</button>
+<button class="option-btn" id="opt-a" onclick="selectAns('a')"></button>
+<button class="option-btn" id="opt-b" onclick="selectAns('b')"></button>
+<button class="option-btn" id="opt-c" onclick="selectAns('c')"></button>
+<button class="option-btn" id="opt-d" onclick="selectAns('d')"></button>
 </div>
 <button class="btn-next" id="next-btn" style="display:none" onclick="goNext()">السؤال التالي ⬅️</button>
 </div>
@@ -59,7 +59,7 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 <div id="result-area" class="card-box" style="display:none">
 <h2 style="color:var(--gold-light);font-size:1.7rem;margin-bottom:15px">مبارك! ختمت الـ 10 مستويات 🏆</h2>
 <p id="final-score" style="font-size:1.25rem;margin-bottom:15px"></p>
-<button class="btn-next" onclick="location.reload()">العب من البداية 🔄</button>
+<button class="btn-next" onclick="location.reload()">العب بأسئلة جديدة 🔄</button>
 </div>
 </div>
 
@@ -67,42 +67,73 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at ce
 ما هي السورة التي تعدل ثلث القرآن الكريم؟|سورة الفاتحة|سورة الإخلاص|سورة الكوثر|سورة الملك|b
 كم عدد سور القرآن الكريم؟|110 سورة|112 سورة|114 سورة|116 سورة|c
 في أي شهر هجري فُرض صيام رمضان؟|المحرم|رجب|شعبان|شوال|c
+كم عدد أركان الإسلام؟|أربعة أركان|خمسة أركان|ستة أركان|سبعة أركان|b
 من هو النبي الذي ابتلعه الحوت؟|يوسف عليه السلام|يونس عليه السلام|أيوب عليه السلام|موسى عليه السلام|b
 ما هو أول مسجد بُني في الإسلام؟|المسجد النبوي|المسجد الأقصى|مسجد قباء|المسجد الحرام|c
 ما هي أقصر سورة في القرآن الكريم؟|سورة الكوثر|سورة العصر|سورة النصر|سورة الإخلاص|a
+كم عدد أجزاء القرآن الكريم؟|20 جزءاً|25 جزءاً|30 جزءاً|40 جزءاً|c
 كم عدد أبواب الجنة؟|سبعة أبواب|ثمانية أبواب|تسعة أبواب|عشرة أبواب|b
 ما اسم الغزوة التي انتصر فيها المسلمون في رمضان؟|غزوة أحد|غزوة الخندق|غزوة بدر الكبرى|غزوة تبوك|c
 من هو الملك الموكل بالوحي؟|إسرافيل|ميكائيل|مالك|جبريل عليه السلام|d
+ما هي السورة التي تسمى أم الكتاب؟|سورة البقرة|سورة الفاتحة|سورة الإخلاص|سورة يس|b
 من هو الصحابي الملقب بأمين هذه الأمة؟|أبو عبيدة بن الجراح|عمر بن الخطاب|خالد بن الوليد|عثمان بن عفان|a
 ما هي أطول آية في القرآن الكريم؟|آية الكرسي|آية الدين|آية النور|آية المواريث|b
 ما هي السورة التي لا تبدأ بالبسملة؟|سورة التوبة|سورة الأنفال|سورة الرعد|سورة محمد|a
+من هو أول الخلفاء الراشدين؟|عمر بن الخطاب|عثمان بن عفان|أبو بكر الصديق|علي بن أبي طالب|c
 من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن؟|أبو بكر الصديق|زيد بن حارثة|بلال بن رباح|علي بن أبي طالب|b
 كم سنة استغرق نزول القرآن الكريم كاملاً؟|10 سنوات|13 سنة|23 سنة|25 سنة|c
 ما هي السورة التي تُلقب بقلب القرآن؟|سورة يس|سورة الرحمن|سورة الملك|سورة الواقعة|a
+ما هي أطول سورة في القرآن الكريم؟|سورة آل عمران|سورة النساء|سورة البقرة|سورة الأعراف|c
 ما هي السورة التي وردت فيها البسملة مرتين؟|سورة الكهف|سورة يس|سورة الرحمن|سورة النمل|d
 في أي عام هجري وقع فتح مكة في شهر رمضان؟|عام 5 هـ|عام 7 هـ|عام 8 هـ|عام 10 هـ|c
 من هو أول سفير في الإسلام أرسله النبي ﷺ إلى المدينة؟|جعفر بن أبي طالب|مصعب بن عمير|معاذ بن جبل|سعد بن معاذ|b
+كم عدد الأشهر الحرم؟|ثلاثة أشهر|أربعة أشهر|خمسة أشهر|ستة أشهر|b
 ما هي السورة التي ذُكر فيها لفظ الجلالة في كل آية؟|سورة الفلق|سورة المجادلة|سورة الحشر|سورة الصف|b
 من هو الصحابي الملقب بصاحب سر رسول الله ﷺ؟|حذيفة بن اليمان|سلمان الفارسي|أبو ذر الغفاري|عمار بن ياسر|a
 من هو أول من رمى بسهم في سبيل الله؟|الزبير بن العوام|طلحة بن عبيد الله|سعد بن أبي وقاص|سعيد بن زيد|c
+ما هي السورة التي تُنجي من عذاب القبر؟|سورة الملك|سورة السجدة|سورة الواقعة|سورة الدخان|a
 من هو أول نبي خطّ بالقلم وخاط الثياب؟|نوح عليه السلام|إدريس عليه السلام|إبراهيم عليه السلام|داود عليه السلام|b
 ما هي السورة التي ذُكر فيها الوضوء والتيمم بالتفصيل؟|سورة البقرة|سورة آل عمران|سورة النساء|سورة المائدة|d
 بماذا لُقّب الخليفة عثمان بن عفان رضي الله عنه؟|ذو النورين|الفاروق|الصديق|أسد الله|a
+من هو النبي الذي سُخرت له الريح والجن؟|داود عليه السلام|سليمان عليه السلام|موسى عليه السلام|عيسى عليه السلام|b
 في أي شهر وقعت معركة عين جالوت التاريخية؟|الربيع الأول|رجب|رمضان|ذو الحجة|c
 ما هي السورة التي ختمت بقوله تعالى: (وادخلي جنتي)؟|سورة الحج|سورة الفجر|سورة البلد|سورة الغاشية|b
 من الصحابي الذي تصدق ببستانه كاملاً بعد نزول آية القرض الحسن؟|أبو الدحداح|أبو أيوب الأنصاري|أبو طلحة|ثابت بن قيس|a
+ما هي السورة التي تسمى الفاضحة؟|سورة المنافقون|سورة التوبة|سورة الأحزاب|سورة الحجرات|b
 في أي غزوة صُلّيت صلاة الخوف لأول مرة؟|غزوة مؤتة|غزوة حنين|غزوة تبوك|غزوة ذات الرقاع|d
 ما هي أول سورة في القرآن بها سجدة تلاوة؟|سورة الأنعام|سورة الأعراف|سورة يونس|سورة هود|b
 من هو الصحابي الذي كان يؤم المهاجرين بقباء قبل قدوم النبي ﷺ؟|عكرمة بن أبي جهل|عمرو بن العاص|سالم مولى أبي حذيفة|أبي بن كعب|c
+من هو الصحابي الذي اهتز لموته عرش الرحمن؟|حمزة بن عبد المطلب|سعد بن معاذ|جعفر الطيار|زيد بن حارثة|b
 ما هي السورة التي تسمى عروس القرآن؟|سورة الرحمن|سورة الواقعة|سورة الملك|سورة النبأ|a
 </div>
 
 <script>
-var lines = document.getElementById("raw-data").innerText.trim().split("\n");
+var allLines = document.getElementById("raw-data").innerText.trim().split("\n");
+var backupQ = allLines.pop();
+var gameLines = new Array();
+
+function shuffleGroup(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr.at(i);
+        arr.splice(i, 1, arr.at(j));
+        arr.splice(j, 1, t);
+    }
+    return arr;
+}
+
+for (var g = 0; g < 10; g++) {
+    var group = allLines.slice(g * 4, (g + 1) * 4);
+    var mixed = shuffleGroup(group).slice(0, 3);
+    for (var m = 0; m < 3; m++) {
+        gameLines.push(mixed.at(m));
+    }
+}
+
 var lvl = 1, qInLvl = 0, score = 0, locked = false;
 
 function getParts(idx) {
-    return lines.at(idx).trim().split("|");
+    return gameLines.at(idx).trim().split("|");
 }
 
 function getIdx() {
@@ -135,33 +166,3 @@ function selectAns(c) {
         document.getElementById("score-box").innerText = "النقاط: " + score;
     } else {
         document.getElementById("opt-" + c).classList.add("wrong");
-        document.getElementById("opt-" + cor).classList.add("correct");
-    }
-    var nb = document.getElementById("next-btn");
-    nb.innerText = (qInLvl === 2) ? (lvl === 10 ? "إنهاء المسابقة 🏆" : "إنهاء المستوى ⬅️") : "السؤال التالي ⬅️";
-    nb.style.display = "inline-block";
-}
-
-function goNext() {
-    qInLvl++;
-    if (qInLvl < 3) {
-        renderQ();
-    } else {
-        document.getElementById("quiz-area").style.display = "none";
-        if (lvl < 10) {
-            document.getElementById("level-up-title").innerText = "أحسنت! أتممت المستوى " + lvl + " 🌟";
-            document.getElementById("level-up-msg").innerText = "نقاطك الحالية: " + score + "\nاستعد للمستوى " + (lvl + 1) + " بأسئلة أصعب!";
-            document.getElementById("level-up-area").style.display = "block";
-        } else {
-            document.getElementById("result-area").style.display = "block";
-            document.getElementById("final-score").innerText = "مجموع نقاطك النهائي: " + score + " من أصل 1650 نقطة!";
-        }
-    }
-}
-
-function startNextLevel() {
-    lvl++;
-    qInLvl = 0;
-    document.getElementById("btn-5050").disabled = false;
-    document.getElementById("btn-skip").disabled = false;
-    document.getElementById("level-up-area").style.display = "none"; 
