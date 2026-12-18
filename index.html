@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -45,7 +45,6 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <button class="mbtn" onclick="go()">ابدأ المسابقة 🚀</button><br>
 <button class="ubtn" onclick="os()">💬 الدعم الفني</button>
 </div>
-
 <div id="game" style="display:none">
 <div class="pill" id="lvt">المستوى 1</div>
 <div id="b2" class="bar" style="display:none"><span class="sc" id="s1">اللاعب 1: 0</span><span id="c2" style="color:var(--g1);font-weight:bold">1/4</span><span class="sc" id="s2">اللاعب 2: 0</span></div>
@@ -56,13 +55,10 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <div class="grid"><button class="opt" id="oa" onclick="ans('a')"></button><button class="opt" id="ob" onclick="ans('b')"></button><button class="opt" id="oc" onclick="ans('c')"></button><button class="opt" id="od" onclick="ans('d')"></button></div>
 <button class="mbtn" id="nb" style="display:none" onclick="nxt()">التالي ⬅️</button>
 </div>
-
 <div id="up" class="card" style="display:none"><h2 style="color:var(--g1);margin-bottom:10px" id="ut"></h2><p id="um" style="margin-bottom:12px"></p><button class="mbtn" onclick="glv()">المستوى التالي 🚀</button></div>
 <div id="res" class="card" style="display:none"><h2 style="color:var(--g1);margin-bottom:10px">النتيجة النهائية 🏆</h2><p id="fs" style="margin-bottom:12px;line-height:1.6"></p><button class="mbtn" onclick="location.reload()">الرئيسية 🏠</button></div>
 </div>
-
 <div id="mod" class="modal"><div class="card" style="width:100%;max-width:360px"><h3 style="color:var(--g1)">الدعم الفني والاقتراحات</h3><textarea id="sm" placeholder="اكتب رسالتك..."></textarea><button class="mbtn" style="margin-top:4px;padding:10px" onclick="ss()">إرسال</button><br><button class="ubtn" onclick="cs()">إغلاق</button></div></div>
-
 <div id="db" style="display:none">
 <p data-ans="b" data-a="يوسف" data-b="يونس" data-c="أيوب" data-d="موسى">من النبي الذي ابتلعه الحوت؟</p>
 <p data-ans="c" data-a="ثلاث" data-b="أربع" data-c="خمس" data-d="ست">كم عدد الصلوات المفروضة يومياً؟</p>
@@ -102,6 +98,5 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <p data-ans="a" data-a="التوبة" data-b="الأنفال" data-c="الرعد" data-d="محمد">ما السورة التي لا تبدأ بالبسملة؟</p>
 <p data-ans="a" data-a="الرحمن" data-b="الواقعة" data-c="الملك" data-d="النبأ">ما السورة التي تسمى عروس القرآن؟</p>
 </div>
-
 <script>
-var pl=1,ml=3,lv=1,qi=0,tr=1,sc1=0,sc2=0,lk=false,order="",bakIdx=36;
+var pl=1,ml=3,lv=1,qi=0,tr=1,sc1=0,sc2=0,lk=false,order=""; 
