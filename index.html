@@ -16,7 +16,7 @@ h1{font-size:1.9rem;color:var(--g1);margin-bottom:8px}
 .sbtn{background:#134237;border:2px solid var(--g2);color:var(--g1);padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;flex:1}
 .sbtn.act{background:var(--g2);color:var(--b2)}
 .mbtn{background:linear-gradient(145deg,var(--g2),var(--g3));color:var(--b2);border:none;padding:13px 24px;font-size:1.1rem;font-weight:bold;border-radius:35px;cursor:pointer;margin-top:14px;width:100%;max-width:250px}
-.ubtn{background:0;border:1px solid var(--g2);color:var(--g1);padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:12px;font-size:.9rem}
+.ubtn{background:transparent;border:1px solid var(--g2);color:var(--g1);padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:12px;font-size:.9rem}
 .pill{display:inline-block;background:rgba(212,175,55,.2);border:1px solid var(--g2);color:var(--g1);padding:4px 14px;border-radius:20px;font-weight:bold;margin-bottom:8px}
 .bar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid var(--g3);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}
 .sc{background:var(--g2);color:var(--b2);padding:2px 10px;border-radius:12px;font-weight:bold}
@@ -39,26 +39,63 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <h1>🌙 مسابقة النور 🏮</h1>
 <div id="home" class="card">
 <span class="lbl">عدد اللاعبين:</span>
-<div class="row"><button class="sbtn act" id="p1" onclick="sp(1)">👤 فردي</button><button class="sbtn" id="p2" onclick="sp(2)">👥 لاعبين</button></div>
+<div class="row">
+<button type="button" class="sbtn act" id="p1" onclick="sp(1)">👤 فردي</button>
+<button type="button" class="sbtn" id="p2" onclick="sp(2)">👥 لاعبين</button>
+</div>
 <span class="lbl">عدد المستويات:</span>
-<div class="row"><button class="sbtn act" id="l3" onclick="sl(3)">3 مستويات</button><button class="sbtn" id="l6" onclick="sl(6)">6 مستويات</button><button class="sbtn" id="l9" onclick="sl(9)">9 مستويات</button></div>
-<button class="mbtn" onclick="go()">ابدأ المسابقة 🚀</button><br>
-<button class="ubtn" onclick="os()">💬 الدعم الفني</button>
+<div class="row">
+<button type="button" class="sbtn act" id="l3" onclick="sl(3)">3 مستويات</button>
+<button type="button" class="sbtn" id="l6" onclick="sl(6)">6 مستويات</button>
+<button type="button" class="sbtn" id="l9" onclick="sl(9)">9 مستويات</button>
+</div>
+<button type="button" class="mbtn" onclick="go()">ابدأ المسابقة 🚀</button><br>
+<button type="button" class="ubtn" onclick="os()">💬 الدعم الفني</button>
 </div>
 <div id="game" style="display:none">
 <div class="pill" id="lvt">المستوى 1</div>
-<div id="b2" class="bar" style="display:none"><span class="sc" id="s1">اللاعب 1: 0</span><span id="c2" style="color:var(--g1);font-weight:bold">1/4</span><span class="sc" id="s2">اللاعب 2: 0</span></div>
-<div id="b1" class="bar"><span id="c1" style="color:var(--g1);font-weight:bold">سؤال 1/3</span><span class="sc" id="s0">النقاط: 0</span></div>
+<div id="b2" class="bar" style="display:none">
+<span class="sc" id="s1">اللاعب 1: 0</span>
+<span id="c2" style="color:var(--g1);font-weight:bold">1/4</span>
+<span class="sc" id="s2">اللاعب 2: 0</span>
+</div>
+<div id="b1" class="bar">
+<span id="c1" style="color:var(--g1);font-weight:bold">سؤال 1/3</span>
+<span class="sc" id="s0">النقاط: 0</span>
+</div>
 <div id="tb" class="turn" style="display:none">دور اللاعب الأول 👤</div>
-<div class="life"><button class="lbtn" id="b50" onclick="f50()">حذف إجابتين</button><button class="lbtn" id="bsk" onclick="fsk()">تغيير السؤال</button></div>
+<div class="life">
+<button type="button" class="lbtn" id="b50" onclick="f50()">حذف إجابتين</button>
+<button type="button" class="lbtn" id="bsk" onclick="fsk()">تغيير السؤال</button>
+</div>
 <div class="qbox" id="qt"></div>
-<div class="grid"><button class="opt" id="oa" onclick="ans('a')"></button><button class="opt" id="ob" onclick="ans('b')"></button><button class="opt" id="oc" onclick="ans('c')"></button><button class="opt" id="od" onclick="ans('d')"></button></div>
-<button class="mbtn" id="nb" style="display:none" onclick="nxt()">التالي ⬅️</button>
+<div class="grid">
+<button type="button" class="opt" id="oa" onclick="ans('a')"></button>
+<button type="button" class="opt" id="ob" onclick="ans('b')"></button>
+<button type="button" class="opt" id="oc" onclick="ans('c')"></button>
+<button type="button" class="opt" id="od" onclick="ans('d')"></button>
 </div>
-<div id="up" class="card" style="display:none"><h2 style="color:var(--g1);margin-bottom:10px" id="ut"></h2><p id="um" style="margin-bottom:12px"></p><button class="mbtn" onclick="glv()">المستوى التالي 🚀</button></div>
-<div id="res" class="card" style="display:none"><h2 style="color:var(--g1);margin-bottom:10px">النتيجة النهائية 🏆</h2><p id="fs" style="margin-bottom:12px;line-height:1.6"></p><button class="mbtn" onclick="location.reload()">الرئيسية 🏠</button></div>
+<button type="button" class="mbtn" id="nb" style="display:none" onclick="nxt()">التالي ⬅️</button>
 </div>
-<div id="mod" class="modal"><div class="card" style="width:100%;max-width:360px"><h3 style="color:var(--g1)">الدعم الفني والاقتراحات</h3><textarea id="sm" placeholder="اكتب رسالتك..."></textarea><button class="mbtn" style="margin-top:4px;padding:10px" onclick="ss()">إرسال</button><br><button class="ubtn" onclick="cs()">إغلاق</button></div></div>
+<div id="up" class="card" style="display:none">
+<h2 style="color:var(--g1);margin-bottom:10px" id="ut"></h2>
+<p id="um" style="margin-bottom:12px"></p>
+<button type="button" class="mbtn" onclick="glv()">المستوى التالي 🚀</button>
+</div>
+<div id="res" class="card" style="display:none">
+<h2 style="color:var(--g1);margin-bottom:10px">النتيجة النهائية 🏆</h2>
+<p id="fs" style="margin-bottom:12px;line-height:1.8"></p>
+<button type="button" class="mbtn" onclick="location.reload()">الرئيسية 🏠</button>
+</div>
+</div>
+<div id="mod" class="modal">
+<div class="card" style="width:100%;max-width:360px">
+<h3 style="color:var(--g1)">الدعم الفني والاقتراحات</h3>
+<textarea id="sm" placeholder="اكتب رسالتك..."></textarea>
+<button type="button" class="mbtn" style="margin-top:4px;padding:10px" onclick="ss()">إرسال</button><br>
+<button type="button" class="ubtn" onclick="cs()">إغلاق</button>
+</div>
+</div>
 <div id="db" style="display:none">
 <p data-ans="b" data-a="يوسف" data-b="يونس" data-c="أيوب" data-d="موسى">من النبي الذي ابتلعه الحوت؟</p>
 <p data-ans="c" data-a="ثلاث" data-b="أربع" data-c="خمس" data-d="ست">كم عدد الصلوات المفروضة يومياً؟</p>
@@ -94,9 +131,4 @@ textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;bor
 <p data-ans="c" data-a="الإفراد" data-b="التمتع" data-c="القِران" data-d="التحلل">ماذا يسمى جمع الحج والعمرة بإحرام واحد؟</p>
 <p data-ans="b" data-a="أبو بكر" data-b="بلال بن رباح" data-c="ابن أم مكتوم" data-d="عمر">من أول مؤذن في الإسلام؟</p>
 <p data-ans="b" data-a="سليمان" data-b="داود" data-c="إسماعيل" data-d="إسحاق">من النبي الذي ألان الله له الحديد؟</p>
-<p data-ans="b" data-a="8 ذي الحجة" data-b="9 ذي الحجة" data-c="10 ذي الحجة" data-d="11 ذي الحجة">في أي يوم يقف الحجاج بعرفة؟</p>
-<p data-ans="a" data-a="التوبة" data-b="الأنفال" data-c="الرعد" data-d="محمد">ما السورة التي لا تبدأ بالبسملة؟</p>
-<p data-ans="a" data-a="الرحمن" data-b="الواقعة" data-c="الملك" data-d="النبأ">ما السورة التي تسمى عروس القرآن؟</p>
-</div>
-<script>
-var pl=1,ml=3,lv=1,qi=0,tr=1,sc1=0,sc2=0,lk=false,order=""; 
+<p data-ans="b" data-a="8 ذي الحجة" data-b="9 ذي الحجة" data-c="10 ذي الحجة" data-d="11 ذي الحجة">في أي يوم يقف الحجاج بعرفة؟</p> 
