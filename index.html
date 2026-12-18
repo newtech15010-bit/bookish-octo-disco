@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -8,14 +8,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle,#0e332b,#071915);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
 .box{width:100%;max-width:520px;text-align:center}
-h1{font-size:1.9rem;color:#f9e29c;margin-bottom:10px}
-.card{background:rgba(0,0,0,.55);border:2px solid #d4af37;padding:18px 14px;border-radius:18px}
+h1{font-size:1.85rem;color:#f9e29c;margin-bottom:10px}
+.card{background:rgba(0,0,0,.55);border:2px solid #d4af37;padding:16px 14px;border-radius:18px}
 .lbl{display:block;color:#f9e29c;font-weight:bold;margin:10px 0 6px}
 .row{display:flex;gap:8px}
 .sbtn{background:#134237;border:2px solid #d4af37;color:#f9e29c;padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;flex:1;font-size:.95rem}
 .sbtn.act{background:#d4af37;color:#071915}
-.mbtn{background:#d4af37;color:#071915;border:none;padding:13px 24px;font-size:1.1rem;font-weight:bold;border-radius:35px;cursor:pointer;margin-top:14px;width:100%;max-width:260px}
-.ubtn{background:transparent;border:1px solid #d4af37;color:#f9e29c;padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:12px;font-size:.9rem}
+.mbtn{background:#d4af37;color:#071915;border:none;padding:12px 22px;font-size:1.05rem;font-weight:bold;border-radius:35px;cursor:pointer;margin-top:12px;width:100%;max-width:260px}
+.ubtn{background:transparent;border:1px solid #d4af37;color:#f9e29c;padding:8px 18px;border-radius:25px;cursor:pointer;margin-top:10px;font-size:.9rem}
 .pill{display:inline-block;background:rgba(212,175,55,.2);border:1px solid #d4af37;color:#f9e29c;padding:4px 14px;border-radius:20px;font-weight:bold;margin-bottom:8px}
 .bar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid #997a15;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}
 .sc{background:#d4af37;color:#071915;padding:3px 10px;border-radius:12px;font-weight:bold;display:inline-block;margin-top:4px}
@@ -25,14 +25,14 @@ h1{font-size:1.9rem;color:#f9e29c;margin-bottom:10px}
 .life{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
 .lbtn{background:#134237;border:1.5px solid #d4af37;color:#f9e29c;padding:6px 14px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:.85rem}
 .lbtn:disabled{opacity:.3;cursor:not-allowed}
-.qbox{background:rgba(19,66,55,.9);border:2px solid #d4af37;border-radius:14px;padding:15px 12px;margin-bottom:10px;font-size:1.1rem;font-weight:bold;line-height:1.5}
+.qbox{background:rgba(19,66,55,.9);border:2px solid #d4af37;border-radius:14px;padding:14px 12px;margin-bottom:10px;font-size:1.08rem;font-weight:bold;line-height:1.5}
 .grid{display:grid;gap:8px}
 .opt{background:rgba(14,51,43,.9);border:1.5px solid #d4af37;color:#fff;padding:11px 14px;border-radius:12px;font-size:1rem;font-weight:bold;text-align:right;cursor:pointer}
 .opt.ok{background:#1e824c;border-color:#2ecc71}
 .opt.no{background:#c0392b;border-color:#e74c3c}
 .opt.hid{visibility:hidden}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:15px}
-textarea{width:100%;height:85px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid #d4af37;background:#071915;color:#fff}
+textarea{width:100%;height:80px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid #d4af37;background:#071915;color:#fff}
 </style>
 </head>
 <body>
@@ -41,17 +41,17 @@ textarea{width:100%;height:85px;margin:10px 0;padding:8px;border-radius:10px;bor
   <div id="home" class="card">
     <span class="lbl">عدد اللاعبين:</span>
     <div class="row">
-      <button type="button" class="sbtn act" id="p1">👤 فردي</button>
-      <button type="button" class="sbtn" id="p2">👥 لاعبين</button>
+      <button type="button" class="sbtn act" id="p1" onclick="setP(1)">👤 فردي</button>
+      <button type="button" class="sbtn" id="p2" onclick="setP(2)">👥 لاعبين</button>
     </div>
     <span class="lbl">عدد المستويات:</span>
     <div class="row">
-      <button type="button" class="sbtn act" id="l3">3 مستويات</button>
-      <button type="button" class="sbtn" id="l6">6 مستويات</button>
-      <button type="button" class="sbtn" id="l9">9 مستويات</button>
+      <button type="button" class="sbtn act" id="l3" onclick="setL(3)">3 مستويات</button>
+      <button type="button" class="sbtn" id="l6" onclick="setL(6)">6 مستويات</button>
+      <button type="button" class="sbtn" id="l9" onclick="setL(9)">9 مستويات</button>
     </div>
-    <button type="button" class="mbtn" id="startBtn">ابدأ المسابقة 🚀</button><br>
-    <button type="button" class="ubtn" id="supBtn">💬 كلّم الدعم الفني</button>
+    <button type="button" class="mbtn" onclick="start()">ابدأ المسابقة 🚀</button><br>
+    <button type="button" class="ubtn" onclick="g('mod').style.display='flex'">💬 كلّم الدعم الفني</button>
   </div>
   <div id="game" style="display:none">
     <div class="pill" id="lvt">المستوى 1</div>
@@ -64,101 +64,79 @@ textarea{width:100%;height:85px;margin:10px 0;padding:8px;border-radius:10px;bor
       <span class="sc" id="s0">النقاط: 0</span>
     </div>
     <div class="life">
-      <button type="button" class="lbtn" id="b50">حذف إجابتين</button>
-      <button type="button" class="lbtn" id="bsk">تغيير السؤال</button>
+      <button type="button" class="lbtn" id="b50" onclick="h50()">حذف إجابتين</button>
+      <button type="button" class="lbtn" id="bsk" onclick="skp()">تغيير السؤال</button>
     </div>
     <div class="qbox" id="qt"></div>
     <div class="grid">
-      <button type="button" class="opt" id="oa"></button>
-      <button type="button" class="opt" id="ob"></button>
-      <button type="button" class="opt" id="oc"></button>
-      <button type="button" class="opt" id="od"></button>
+      <button type="button" class="opt" id="oa" onclick="pick('a')"></button>
+      <button type="button" class="opt" id="ob" onclick="pick('b')"></button>
+      <button type="button" class="opt" id="oc" onclick="pick('c')"></button>
+      <button type="button" class="opt" id="od" onclick="pick('d')"></button>
     </div>
-    <button type="button" class="mbtn" id="nb" style="display:none">التالي ⬅️</button>
+    <button type="button" class="mbtn" id="nb" style="display:none" onclick="nxt()">التالي ⬅️</button>
   </div>
   <div id="up" class="card" style="display:none">
     <h2 style="color:#f9e29c;margin-bottom:10px" id="ut"></h2>
     <p id="um" style="margin-bottom:12px"></p>
-    <button type="button" class="mbtn" id="nextLvlBtn">المستوى التالي 🚀</button>
+    <button type="button" class="mbtn" onclick="goLv()">المستوى التالي 🚀</button>
   </div>
   <div id="res" class="card" style="display:none">
     <h2 style="color:#f9e29c;margin-bottom:10px">النتيجة النهائية 🏆</h2>
     <p id="fs" style="margin-bottom:12px;line-height:1.8"></p>
-    <button type="button" class="mbtn" id="restartBtn">الرئيسية 🏠</button>
+    <button type="button" class="mbtn" onclick="g('res').style.display='none';g('home').style.display='block'">الرئيسية 🏠</button>
   </div>
 </div>
 <div id="mod" class="modal">
   <div class="card" style="width:100%;max-width:360px">
     <h3 style="color:#f9e29c">الدعم الفني والاقتراحات</h3>
     <textarea id="sm" placeholder="اكتب رسالتك أو اقتراحك..."></textarea>
-    <button type="button" class="mbtn" id="sendSupBtn">إرسال</button><br>
-    <button type="button" class="ubtn" id="closeSupBtn">إغلاق</button>
+    <button type="button" class="mbtn" onclick="snd()">إرسال</button><br>
+    <button type="button" class="ubtn" onclick="g('mod').style.display='none'">إغلاق</button>
   </div>
 </div>
 <script>
-var bank = [
-  {q:"من النبي الذي ابتلعه الحوت؟",a:"يوسف",b:"يونس",c:"أيوب",d:"موسى",ans:"b"},
-  {q:"كم عدد الصلوات المفروضة يومياً؟",a:"ثلاث",b:"أربع",c:"خمس",d:"ست",ans:"c"},
-  {q:"كم عدد أشواط الطواف حول الكعبة؟",a:"خمسة",b:"ستة",c:"سبعة",d:"ثمانية",ans:"c"},
-  {q:"من النبي الذي بنى السفينة؟",a:"إبراهيم",b:"نوح",c:"هود",d:"صالح",ans:"b"},
-  {q:"بين أي جبلين يكون السعي؟",a:"أحد وثور",b:"الصفا والمروة",c:"عرفات ومنى",d:"النور وحراء",ans:"b"},
-  {q:"كم عدد أركان الإسلام؟",a:"أربعة",b:"خمسة",c:"ستة",d:"سبعة",ans:"b"},
-  {q:"من النبي الذي أُلقي في النار؟",a:"موسى",b:"إبراهيم",c:"إسماعيل",d:"لوط",ans:"b"},
-  {q:"ما الركن الأعظم في الحج؟",a:"طواف الإفاضة",b:"الوقوف بعرفة",c:"رمي الجمرات",d:"المبيت بمنى",ans:"b"},
-  {q:"كم عدد ركعات صلاة الفجر؟",a:"ركعتان",b:"ثلاث",c:"أربع",d:"خمس",ans:"a"},
-  {q:"من النبي الذي تكلم في المهد؟",a:"يحيى",b:"عيسى",c:"إسحاق",d:"يوسف",ans:"b"},
-  {q:"من أين يبدأ الحاج الإحرام؟",a:"المشعر",b:"الميقات",c:"المسعى",d:"الملتزم",ans:"b"},
-  {q:"كم عدد فروض الوضوء؟",a:"ثلاثة",b:"أربعة",c:"خمسة",d:"ستة",ans:"b"},
-  {q:"من النبي الذي سُخرت له الريح؟",a:"داود",b:"سليمان",c:"زكريا",d:"شعيب",ans:"b"},
-  {q:"في أي شهر هجري يكون الحج؟",a:"رمضان",b:"شوال",c:"ذو القعدة",d:"ذو الحجة",ans:"d"},
-  {q:"كم عدد سور القرآن الكريم؟",a:"110",b:"112",c:"114",d:"116",ans:"c"},
-  {q:"من النبي الملقب بكليم الله؟",a:"إبراهيم",b:"موسى",c:"عيسى",d:"نوح",ans:"b"},
-  {q:"كم حصاة تُرمى في جمرة العقبة؟",a:"خمس",b:"سبع",c:"تسع",d:"عشر",ans:"b"},
-  {q:"ما الصلاة التي لا ركوع فيها ولا سجود؟",a:"الكسوف",b:"الاستسقاء",c:"الجنازة",d:"الضحى",ans:"c"},
-  {q:"من النبي الذي فسر رؤيا الملك؟",a:"يعقوب",b:"يوسف",c:"هارون",d:"إلياس",ans:"b"},
-  {q:"كم عدد جمار منى في أيام التشريق؟",a:"جمرتان",b:"ثلاث جمرات",c:"أربع جمرات",d:"خمس جمرات",ans:"b"},
-  {q:"في أي شهر هجري فُرض الصيام؟",a:"المحرم",b:"رجب",c:"شعبان",d:"شوال",ans:"c"},
-  {q:"من النبي الذي ضرب بعصاه البحر؟",a:"إبراهيم",b:"موسى",c:"صالح",d:"داود",ans:"b"},
-  {q:"ما الطواف الذي يُختم به الحج؟",a:"طواف القدوم",b:"طواف الإفاضة",c:"طواف الوداع",d:"طواف التطوع",ans:"c"},
-  {q:"كم عدد أركان الإيمان؟",a:"خمسة",b:"ستة",c:"سبعة",d:"ثمانية",ans:"b"},
-  {q:"من النبي الذي أُرسل لقوم ثمود؟",a:"هود",b:"صالح",c:"شعيب",d:"لوط",ans:"b"},
-  {q:"ما الحجر الذي يبدأ منه الطواف؟",a:"مقام إبراهيم",b:"الحجر الأسود",c:"الركن اليماني",d:"حجر إسماعيل",ans:"b"},
-  {q:"ما السورة التي تعدل ثلث القرآن؟",a:"الفاتحة",b:"الإخلاص",c:"الكوثر",d:"الملك",ans:"b"},
-  {q:"من النبي الملقب بأبي الأنبياء؟",a:"آدم",b:"نوح",c:"إبراهيم",d:"يعقوب",ans:"c"},
-  {q:"كم مرة اعتمر النبي ﷺ؟",a:"مرتين",b:"ثلاث مرات",c:"أربع مرات",d:"خمس مرات",ans:"c"},
-  {q:"ما حكم صلاة الوتر؟",a:"فرض عين",b:"سنة مؤكدة",c:"فرض كفاية",d:"مباحة",ans:"b"},
-  {q:"من النبي الذي اشتهر بالصبر؟",a:"يونس",b:"أيوب",c:"زكريا",d:"إدريس",ans:"b"},
-  {q:"ماذا يسمى جمع الحج والعمرة بإحرام واحد؟",a:"الإفراد",b:"التمتع",c:"القِران",d:"التحلل",ans:"c"},
-  {q:"من أول مؤذن في الإسلام؟",a:"أبو بكر",b:"بلال بن رباح",c:"ابن أم مكتوم",d:"عمر",ans:"b"},
-  {q:"من النبي الذي ألان الله له الحديد؟",a:"سليمان",b:"داود",c:"إسماعيل",d:"إسحاق",ans:"b"},
-  {q:"في أي يوم يقف الحجاج بعرفة؟",a:"8 ذي الحجة",b:"9 ذي الحجة",c:"10 ذي الحجة",d:"11 ذي الحجة",ans:"b"},
-  {q:"ما السورة التي لا تبدأ بالبسملة؟",a:"التوبة",b:"الأنفال",c:"الرعد",d:"محمد",ans:"a"}
+var db=[
+{q:"من النبي الذي ابتلعه الحوت؟",a:"يوسف",b:"يونس",c:"أيوب",d:"موسى",ans:"b"},
+{q:"كم عدد الصلوات المفروضة يومياً؟",a:"ثلاث",b:"أربع",c:"خمس",d:"ست",ans:"c"},
+{q:"كم عدد أشواط الطواف حول الكعبة؟",a:"خمسة",b:"ستة",c:"سبعة",d:"ثمانية",ans:"c"},
+{q:"من النبي الذي بنى السفينة؟",a:"إبراهيم",b:"نوح",c:"هود",d:"صالح",ans:"b"},
+{q:"بين أي جبلين يكون السعي؟",a:"أحد وثور",b:"الصفا والمروة",c:"عرفات ومنى",d:"النور وحراء",ans:"b"},
+{q:"كم عدد أركان الإسلام؟",a:"أربعة",b:"خمسة",c:"ستة",d:"سبعة",ans:"b"},
+{q:"من النبي الذي أُلقي في النار؟",a:"موسى",b:"إبراهيم",c:"إسماعيل",d:"لوط",ans:"b"},
+{q:"ما الركن الأعظم في الحج؟",a:"طواف الإفاضة",b:"الوقوف بعرفة",c:"رمي الجمرات",d:"المبيت بمنى",ans:"b"},
+{q:"كم عدد ركعات صلاة الفجر؟",a:"ركعتان",b:"ثلاث",c:"أربع",d:"خمس",ans:"a"},
+{q:"من النبي الذي تكلم في المهد؟",a:"يحيى",b:"عيسى",c:"إسحاق",d:"يوسف",ans:"b"},
+{q:"من أين يبدأ الحاج الإحرام؟",a:"المشعر",b:"الميقات",c:"المسعى",d:"الملتزم",ans:"b"},
+{q:"كم عدد فروض الوضوء؟",a:"ثلاثة",b:"أربعة",c:"خمسة",d:"ستة",ans:"b"},
+{q:"من النبي الذي سُخرت له الريح؟",a:"داود",b:"سليمان",c:"زكريا",d:"شعيب",ans:"b"},
+{q:"في أي شهر هجري يكون الحج؟",a:"رمضان",b:"شوال",c:"ذو القعدة",d:"ذو الحجة",ans:"d"},
+{q:"كم عدد سور القرآن الكريم؟",a:"110",b:"112",c:"114",d:"116",ans:"c"},
+{q:"من النبي الملقب بكليم الله؟",a:"إبراهيم",b:"موسى",c:"عيسى",d:"نوح",ans:"b"},
+{q:"كم حصاة تُرمى في جمرة العقبة؟",a:"خمس",b:"سبع",c:"تسع",d:"عشر",ans:"b"},
+{q:"ما الصلاة التي لا ركوع فيها ولا سجود؟",a:"الكسوف",b:"الاستسقاء",c:"الجنازة",d:"الضحى",ans:"c"},
+{q:"من النبي الذي فسر رؤيا الملك؟",a:"يعقوب",b:"يوسف",c:"هارون",d:"إلياس",ans:"b"},
+{q:"كم عدد جمار منى في أيام التشريق؟",a:"جمرتان",b:"ثلاث جمرات",c:"أربع جمرات",d:"خمس جمرات",ans:"b"},
+{q:"في أي شهر هجري فُرض الصيام؟",a:"المحرم",b:"رجب",c:"شعبان",d:"شوال",ans:"c"},
+{q:"من النبي الذي ضرب بعصاه البحر؟",a:"إبراهيم",b:"موسى",c:"صالح",d:"داود",ans:"b"},
+{q:"ما الطواف الذي يُختم به الحج؟",a:"طواف القدوم",b:"طواف الإفاضة",c:"طواف الوداع",d:"طواف التطوع",ans:"c"},
+{q:"كم عدد أركان الإيمان؟",a:"خمسة",b:"ستة",c:"سبعة",d:"ثمانية",ans:"b"},
+{q:"من النبي الذي أُرسل لقوم ثمود؟",a:"هود",b:"صالح",c:"شعيب",d:"لوط",ans:"b"},
+{q:"ما الحجر الذي يبدأ منه الطواف؟",a:"مقام إبراهيم",b:"الحجر الأسود",c:"الركن اليماني",d:"حجر إسماعيل",ans:"b"},
+{q:"ما السورة التي تعدل ثلث القرآن؟",a:"الفاتحة",b:"الإخلاص",c:"الكوثر",d:"الملك",ans:"b"},
+{q:"من النبي الملقب بأبي الأنبياء؟",a:"آدم",b:"نوح",c:"إبراهيم",d:"يعقوب",ans:"c"},
+{q:"كم مرة اعتمر النبي ﷺ؟",a:"مرتين",b:"ثلاث مرات",c:"أربع مرات",d:"خمس مرات",ans:"c"},
+{q:"ما حكم صلاة الوتر؟",a:"فرض عين",b:"سنة مؤكدة",c:"فرض كفاية",d:"مباحة",ans:"b"},
+{q:"من النبي الذي اشتهر بالصبر؟",a:"يونس",b:"أيوب",c:"زكريا",d:"إدريس",ans:"b"},
+{q:"ماذا يسمى جمع الحج والعمرة بإحرام واحد؟",a:"الإفراد",b:"التمتع",c:"القِران",d:"التحلل",ans:"c"},
+{q:"من أول مؤذن في الإسلام؟",a:"أبو بكر",b:"بلال بن رباح",c:"ابن أم مكتوم",d:"عمر",ans:"b"},
+{q:"من النبي الذي ألان الله له الحديد؟",a:"سليمان",b:"داود",c:"إسماعيل",d:"إسحاق",ans:"b"},
+{q:"في أي يوم يقف الحجاج بعرفة؟",a:"8 ذي الحجة",b:"9 ذي الحجة",c:"10 ذي الحجة",d:"11 ذي الحجة",ans:"b"},
+{q:"ما السورة التي لا تبدأ بالبسملة؟",a:"التوبة",b:"الأنفال",c:"الرعد",d:"محمد",ans:"a"}
 ];
-var spare = {q:"ما السورة التي تسمى عروس القرآن؟",a:"الرحمن",b:"الواقعة",c:"الملك",d:"النبأ",ans:"a"};
-var pl = 1, ml = 3, lv = 1, qi = 0, tr = 1, sc1 = 0, sc2 = 0, lk = false, deck = [];
-function g(id) { return document.getElementById(id); }
-function setP(n) {
-  pl = n;
-  g("p1").className = n === 1 ? "sbtn act" : "sbtn";
-  g("p2").className = n === 2 ? "sbtn act" : "sbtn";
-}
-function setL(n) {
-  ml = n;
-  g("l3").className = n === 3 ? "sbtn act" : "sbtn";
-  g("l6").className = n === 6 ? "sbtn act" : "sbtn";
-  g("l9").className = n === 9 ? "sbtn act" : "sbtn";
-}
-function mix(list) {
-  var out = list.slice();
-  for (var i = out.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var t = out.at(i);
-    out.splice(i, 1, out.at(j));
-    out.splice(j, 1, t);
-  }
-  return out;
-}
-function start() {
-  var per = pl === 1 ? 3 : 4;
-  deck = [];
-  for (var i = 0; i < ml; i++) {
+var sp={q:"ما السورة التي تسمى عروس القرآن؟",a:"الرحمن",b:"الواقعة",c:"الملك",d:"النبأ",ans:"a"};
+var pl=1,ml=3,lv=1,qi=0,tr=1,s1=0,s2=0,lk=false,dk=[];
+function g(id){return document.getElementById(id);}
+function setP(n){pl=n;g("p1").className=n===1?"sbtn act":"sbtn";g("p2").className=n===2?"sbtn act":"sbtn";}
+function setL(n){ml=n;g("l3").className=n===3?"sbtn act":"sbtn";g("l6").className=n===6?"sbtn act":"sbtn";g("l9").className=n===9?"sbtn act":"sbtn";}
+function sh(a){var r=a.slice();r.sort(function(){return Math.random()-0.5;});return r;} 
